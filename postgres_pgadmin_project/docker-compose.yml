@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  postgres_revan:
+    image: postgres:15
+    container_name: postgres_revan
+    env_file:
+      - .env
+    ports:
+      - "22105:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - pgnetwork
+
+  pgadmin_revan:
+    image: dpage/pgadmin4
+    container_name: pgadmin_revan
+    env_file:
+      - .env
+    ports:
+      - "44105:80"
+    depends_on:
+      - postgres_revan
+    networks:
+      - pgnetwork
+
+volumes:
+  pgdata:
+
+networks:
+  pgnetwork:
